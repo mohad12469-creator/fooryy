@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحبك بـ 20 لغة ❤️</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #07040a;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+        .lang-badge {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #ff758c;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .love-word {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(255, 51, 102, 0.85), 0 0 50px rgba(255, 51, 102, 0.4);
+            min-height: 1.4em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .counter {
+            position: absolute;
+            bottom: 8%;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+        .final-heart {
+            font-size: clamp(4rem, 12vw, 7rem);
+            margin-bottom: 15px;
+            text-shadow: 0 0 35px rgba(255, 26, 83, 0.9);
+        }
+        .final-msg {
+            font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+            font-weight: 700;
+            color: #ffd6e0;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.7);
+        }
+        .replay-btn {
+            margin-top: 30px;
+            padding: 10px 26px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            background: #ff2a6d;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.6);
+        }
+        .replay-btn:hover {
+            background: #ff4d85;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="display-box">
+        <div class="lang-badge" id="lang-name"></div>
+        <div class="love-word" id="word-text"></div>
+    </div>
+
+    <div class="counter" id="counter-text"></div>
+
+<script>
+const loveList = [
+    { lang: "العربية 🇪🇬", word: "بحبك" },
+    { lang: "English 🇬🇧", word: "I Love You" },
+    { lang: "Français 🇫🇷", word: "Je t'aime" },
+    { lang: "Español 🇪🇸", word: "Te Amo" },
+    { lang: "Italiano 🇮🇹", word: "Ti Amo" },
+    { lang: "Deutsch 🇩🇪", word: "Ich liebe dich" },
+    { lang: "한국어 🇰🇷", word: "사랑해" },
+    { lang: "日本語 🇯🇵", word: "愛してる" },
+    { lang: "Русский 🇷🇺", word: "Я тебя люблю" },
+    { lang: "Türkçe 🇹🇷", word: "Seni Seviyorum" },
+    { lang: "Ελληνικά 🇬🇷", word: "Σ'αγαπώ" },
+    { lang: "Português 🇵🇹", word: "Eu te amo" },
+    { lang: "Nederlands 🇳🇱", word: "Ik hou van jou" },
+    { lang: "Svenska 🇸🇪", word: "Jag älskar dig" },
+    { lang: "Polski 🇵🇱", word: "Kocham Cię" },
+    { lang: "हिन्दी 🇮🇳", word: "मैं तुमसे प्यार करता हूँ" },
+    { lang: "中文 🇨🇳", word: "我爱你" },
+    { lang: "Kiswahili 🇰🇪", word: "Nakupenda" },
+    { lang: "Română 🇷🇴", word: "Te iubesc" },
+    { lang: "Tagalog 🇵🇭", word: "Mahal kita" }
+];
+
+const displayBox = document.getElementById('display-box');
+const counterText = document.getElementById('counter-text');
+
+let index = 0;
+const speedMs = 900; // سرعة التبديل بين كل لغة والثانية بالملي ثانية (900 = أقل من ثانية)
+
+function showNextLanguage() {
+    if (index < loveList.length) {
+        const item = loveList[index];
+        displayBox.innerHTML = `
+            <div class="lang-badge">${item.lang}</div>
+            <div class="love-word">${item.word}</div>
+        `;
+        counterText.textContent = `${index + 1} / ${loveList.length}`;
+        index++;
+        setTimeout(showNextLanguage, speedMs);
+    } else {
+        // الشاشة النهائية بعد انتهاء الـ 20 لغة
+        displayBox.innerHTML = `
+            <div class="final-heart">❤️</div>
+            <div class="final-msg">بكل لغات العالم.. بحبك</div>
+            <button class="replay-btn" onclick="restart()">إعادة العرض ↻</button>
+        `;
+        counterText.textContent = "";
+    }
+}
+
+function restart() {
+    index = 0;
+    showNextLanguage();
+}
+
+// بدء العرض فوراً
+showNextLanguage();
+</script>
+</body>
+</html>
